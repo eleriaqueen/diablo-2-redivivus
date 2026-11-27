@@ -446,10 +446,12 @@ static void __fastcall DRAW_UI_StatWindow_III(int32_t nX, int32_t nY, int32_t nV
     int iClearIdx;
     uint16_t wszMessage[128];
     int nWeaponClass;
+
+    // Clamp monster's chance to hit player in hover tooltip
     if (nValue < 5) {
       nValue = 5;
-    } else if (nValue > 0x5f) {
-      nValue = 0x5f;
+    } else if (nValue > 0x64) {
+      nValue = 0x64;
     }
 
     for (iClearIdx = 0; iClearIdx < 0x80; iClearIdx++) {
@@ -551,6 +553,7 @@ int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
       }
     }
 
+
     iVar1 = CHAR_AddClassToHitFactor(pPlayer, nUnit);
     if (stMonStatsInit.nAC < 0) {
       iVar1 -= stMonStatsInit.nAC;
@@ -575,11 +578,11 @@ int32_t __stdcall UI_GetStatValueForDisplay(int32_t nUnit) {
     if (iVar3 < 5) {
       return 5;
     }
-    if (iVar3 <= 0x5f) {
+    if (iVar3 <= 0x64) {
       return iVar3;
     }
 
-    iVar3 = 0x5f;
+    iVar3 = 0x64;
     return iVar3;
 }
 
@@ -881,10 +884,12 @@ static void __stdcall DRAW_UI_StatWindow_II(int32_t bUpperEnabled, int32_t bLowe
       nBtnIndex = 1;
       nValue = bLowerEnabled;
     }
+
+    // Clamp chance to hit monster in hover tooltip
     if (nValue < 5) {
       nValue = 5;
-    } else if (nValue > 0x5f) {
-      nValue = 0x5f;
+    } else if (nValue > 0x64) {
+      nValue = 0x64;
     }
 
     Engine::Gfx::D2GFX_DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
