@@ -159,9 +159,9 @@ uint32_t __stdcall DAMAGE_RollMinMaxDamageRange(struct D2UnitStrc * pUnit, uint3
 //   AR_final = AR + (AR * ToHit_bonus%)
 //   Chance = (AR_final * 100) / (AR_final + AC)
 //   Chance *= (defLvl * 2) / (defLvl + attLvl)
-//   Chance = clamp(5, 95)
+//   Chance = clamp(5, 100)
 // Negative AC adds to attacker's AR, negative AR adds to defender's AC.
-// Always 5% minimum, 95% maximum hit chance.
+// Always 5% minimum, 100% maximum hit chance.
 // Checked BEFORE block/dodge/avoid/evade (all independent rolls).
 BOOL __fastcall DAMAGE_RollAttackHit(struct D2UnitStrc * pUnit, struct D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, int32_t bIsRangedAttack);
 void __fastcall DAMAGE_CalculateAndApplyDamage(::SGAMEDATA * pGame, struct D2UnitStrc * pUnit, struct D2UnitStrc * pVictim, struct D2DamageStrc * pDamage, uint8_t byScale);

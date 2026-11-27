@@ -2673,9 +2673,9 @@ static inline D2MonStatsTxt * DAMAGE_GetMonStatsTxt(D2UnitStrc * pUnit) {
 //   AR_final = AR + (AR * ToHit_bonus%)
 //   Chance = (AR_final * 100) / (AR_final + AC)
 //   Chance *= (defLvl * 2) / (defLvl + attLvl)
-//   Chance = clamp(5, 95)
+//   Chance = clamp(5, 100)
 // Negative AC adds to attacker's AR, negative AR adds to defender's AC.
-// Always 5% minimum, 95% maximum hit chance.
+// Always 5% minimum, 100% maximum hit chance.
 // Checked BEFORE block/dodge/avoid/evade (all independent rolls).
 // 1.14d mac: 0027f881
 BOOL __fastcall DAMAGE_RollAttackHit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, int32_t nToHitBonusExtra, int32_t bIsRangedAttack) {
@@ -2745,7 +2745,7 @@ BOOL __fastcall DAMAGE_RollAttackHit(D2UnitStrc * pUnit, D2UnitStrc * pUnit2, in
     }
 
     int nChanceToHit = 2 * nAttackerLevel * nToHitFactor / (nDefenderLevel + nAttackerLevel);
-    nChanceToHit = (nChanceToHit > 5 ? nChanceToHit : 5) < 95 ? (nChanceToHit > 5 ? nChanceToHit : 5) : 95;
+    nChanceToHit = (nChanceToHit > 5 ? nChanceToHit : 5) < 100 ? (nChanceToHit > 5 ? nChanceToHit : 5) : 100;
     const int nRoll = D2_SeedRoll(&pUnit->sSeed) % 100;
     D2Game::nullsub(SUnit::GetGamePointer(pUnit), pUnit, pUnit2, nChanceToHit, nRoll);
     if (nRoll < nChanceToHit) {
