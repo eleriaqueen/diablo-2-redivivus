@@ -1350,9 +1350,10 @@ BOOL __stdcall MessagePump(pfnFramePump pfnFrameCallback)
         /* MSG * lpMsg for TranslateMessage */ TranslateMessage(&windowMsg);
         /* MSG * lpMsg for DispatchMessageA */ DispatchMessageA(&windowMsg);
       } else {
-        dwSleepMs = GetTickCount();
-        dwSleepMs -= TickCountB;
-        TickCountB = GetTickCount();
+        DWORD nowTick = GetTickCount();
+        dwSleepMs = nowTick - TickCountB;
+        TickCountB = nowTick;
+
         nFrameIndex = nFrameArg;
         if (dwSleepMs > 1000) {
           dwSleepMs = 1000;
@@ -1378,10 +1379,9 @@ BOOL __stdcall MessagePump(pfnFramePump pfnFrameCallback)
           dwSleepMs = 0x14;
         }
         if (gbWindowIsActive) {
-          dwSleepMs = 0;
+          dwSleepMs = 1;
         }
-
-        /* DWORD dwMilliseconds for Sleep */ Sleep(dwSleepMs);
+        Sleep(dwSleepMs);
       }
     }
 
