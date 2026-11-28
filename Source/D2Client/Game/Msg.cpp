@@ -314,7 +314,7 @@ void __fastcall LOADING_AnimateProgressBar(int32_t nCurrentChunk, int32_t nTotal
       }
 
       UI::Draw::Draw_UI_LoadGame(0);
-      /* DWORD dwMilliseconds for Sleep */ Sleep(0xfa);
+      Sleep(0x28); // 25 FPS progress bar update instead of 4 FPS
     }
 }
 
