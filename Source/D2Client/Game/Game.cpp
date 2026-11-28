@@ -2561,14 +2561,10 @@ uint32_t __stdcall CLIENT_GameLoopFrame(uint32_t dwUnused) {
     if (gClientGameData.TickToSendPingToServer < nowTick) {
       Msg::NET_D2GS_CLIENT_Send_0x6D_PING();
       gClientGameData.dwGlobalTickCountD = nowTick;
-      if (ClientModeInGame::D2IniData_client->eCTEMP_eD2PlayerStatus & 4) {
-        gClientGameData.TickToSendPingToServer = nowTick + 5000;
-      } else {
-        gClientGameData.TickToSendPingToServer = nowTick + 5000;
-      }
+      gClientGameData.TickToSendPingToServer = nowTick + 5000;
     }
 
-    gClientGameData.uGlobalTickCountA = GetTickCount();
+    gClientGameData.uGlobalTickCountA = nowTick;
     if (!gClientGameData.uGlobalElapsed) {
       gClientGameData.uGlobalElapsed = gClientGameData.uGlobalTickCountA - uGlobalTickCountB;
     }
