@@ -1335,6 +1335,7 @@ BOOL __stdcall MessagePump(pfnFramePump pfnFrameCallback)
     int nFrameArg = 0;
     DWORD TickCountB = GetTickCount();
     uint32_t nBudgetAccum = 0;
+    timeBeginPeriod(1);
     while (gbMessageLoopActive) {
       BOOL hasMessage;
 #if !defined(_WIN32) && D2_MAC_CARBON
@@ -1385,6 +1386,7 @@ BOOL __stdcall MessagePump(pfnFramePump pfnFrameCallback)
       }
     }
 
+    timeEndPeriod(1);
     RENDERER_DrawOutOfGameScene();
     if (!ghwndMsgHook) {
       gbMessageLoopActive = 1;
