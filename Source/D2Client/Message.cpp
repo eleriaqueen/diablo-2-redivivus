@@ -91,6 +91,7 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
     tagMSG* lpMsg;
     int tickIndex = 0;
     int getMessageResult = 1;
+    timeBeginPeriod(1);
     do {
       // The in-process control channel is pumped from the OUT-OF-GAME message pump.
       // Once a game is entered the engine runs this loop instead, so the channel went
@@ -130,10 +131,14 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
           }
         }
         if (!gnLastMouseButtonEventType && eD2GSGameType_007a0610 != GAMETYPE_OBNET_HOST && eD2GSGameType_007a0610 != GAMETYPE_LAN_HOST) {
-          /* DWORD dwMilliseconds for Sleep */ Sleep(10);
+          Sleep(10);
+        } else {
+          Sleep(1); // Yield instead of spinning at 100% CPU
         }
       }
     } while (getMessageResult);
+
+    timeEndPeriod(1);
 
     return 1;
 }
