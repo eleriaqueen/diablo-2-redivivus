@@ -10,6 +10,7 @@
 #include "Source/D2Client/D2Client.globals.h"
 #include "Source/D2Win/D2Win.h"
 #include "Source/D2Headers/d2_platform.h"
+#include "Source/D2Client/Game/Game.h"
 #include "Source/D2Client/Game/Game.data.h"
 #if !defined(_WIN32) && D2_MAC_CARBON
 #include "Source/MacSpecific/Source/MacShell/MacShell.h"
@@ -133,7 +134,14 @@ int32_t __fastcall MessageGameLoop(::fpGameLoopFunction nfpGameLoopFunction) {
         if (!gnLastMouseButtonEventType && eD2GSGameType_007a0610 != GAMETYPE_OBNET_HOST && eD2GSGameType_007a0610 != GAMETYPE_LAN_HOST) {
           Sleep(10);
         } else {
-          Sleep(1); // Yield instead of spinning at 100% CPU
+          // Sleep until just before the next 40ms game tick.
+          // uGlobalTickCountB = 0x28; uGlobalElapsed holds last tick time.
+          DWORD now = GetTickCount();
+          DWORD elapsed = now - D2Client::GAME::Game::gClientGameData.uGlobalElapsed;
+          DWORD budget = 0x28;                       // 40ms tick
+          DWORD wait = (elapsed < budget) ? budget - elapsed : 1;
+          if (wait > 5) wait = 5;                    // cap: keep packet latency <5ms
+          Sleep(wait);
         }
       }
     } while (getMessageResult);
