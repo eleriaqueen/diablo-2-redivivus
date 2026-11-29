@@ -600,12 +600,6 @@ uint32_t __stdcall CLIENT_ConnectToBattleNet() {
       sOogError.pCustomData = 0;
       nResult = gpBNetCallbacks->pfnApplyPrepatch((int*)&sOogError.pCustomData);
       if (sOogError.pCustomData) {
-        bSkipToOpen = 0;
-        if (MainMenus::OogCurrentCharSelectionMode == CHAR_SELECTION_BNET_OPEN_Unsure) {
-          bSkipToOpen = 1;
-        }
-        Storm::Source::SReg::SRegSaveValue("Diablo II", "UseCmdLine", 0, 1);
-        Storm::Source::SReg::SRegSaveValue("Diablo II", "Skip To Open", 0, bSkipToOpen);
 #if D2_OS_MAC
         // 1.14d mac: 002ba6f5 asks the window to close instead of ending the process
         gpBNetCallbacks->pfnDisconnect();

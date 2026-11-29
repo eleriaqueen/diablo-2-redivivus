@@ -8612,31 +8612,18 @@ int32_t __fastcall fAPPMODE_launcher_ReturnAppMode_Caller(D2IniConfigStrc * pD2I
       UIMENU_TCPIPOptions();
     } else {
       Launcher::LAUNCHER_InitNetworkLobbyQueue(D2IniData_launcher);
-      if (D2IniData_launcher->bSKIPTOBNET) {
-        int32_t nSkipToOpen = 0;
-        Storm::Source::SReg::SRegLoadValue("Diablo II", "Skip To Open", 0, &nSkipToOpen);
-        D2IniData_launcher->bSKIPTOBNET = false;
-        D2IniData_launcher->padding_0x35F[0] = 1;
+      if (!D2IniData_launcher->padding_0x35F[0]) {
+        OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
         D2Win::D2GFX::D2GFX_SetVideoMode(1);
 #if !D2_MAC_CARBON
         D2gfx::D2GFX::D2GFX_UpdateWindowSize(1);
 #endif
-        OogCurrentCharSelectionMode = nSkipToOpen ? CHAR_SELECTION_BNET_OPEN_Unsure : CHAR_SELECTION_BNET;
-        UIMENU_MainMenuAgain();
+        /* Show intro and first screen without menus */ PlaysBlizzardNorthCutScene();
+        D2IniData_launcher->padding_0x35F[0] = 1;
       } else {
-        if (!D2IniData_launcher->padding_0x35F[0]) {
-          OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
-          D2Win::D2GFX::D2GFX_SetVideoMode(1);
-#if !D2_MAC_CARBON
-          D2gfx::D2GFX::D2GFX_UpdateWindowSize(1);
-#endif
-          /* Show intro and first screen without menus */ PlaysBlizzardNorthCutScene();
-          D2IniData_launcher->padding_0x35F[0] = 1;
-        } else {
-          OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
-          D2Win::D2GFX::D2GFX_SetVideoMode(1);
-          UIMENU_MainMenu();
-        }
+        OogCurrentCharSelectionMode = CHAR_SELECTION_SP;
+        D2Win::D2GFX::D2GFX_SetVideoMode(1);
+        UIMENU_MainMenu();
       }
     }
 

@@ -577,16 +577,6 @@ D2IniConfigValuesStrc D2IniConfigValues[58] = {
     },
     {
         /* .szAppName = */ "NETWORK",
-        /* .szKeyName = */ "SKIPTOBNET",
-        /* .szCmdLineArg = */ "skiptobnet",
-        /* .nType = */ 0x0,
-        /* .field4_0x52 = */ 0x0,
-        /* .field5_0x53 = */ 0x0,
-        /* .nOffset = */ 0x35d,
-        /* .nDefaultValue = */ 0x0
-    },
-    {
-        /* .szAppName = */ "NETWORK",
         /* .szKeyName = */ "OPENC",
         /* .szCmdLineArg = */ "openc",
         /* .nType = */ 0x0,
@@ -1613,31 +1603,7 @@ void __fastcall D2INIT_CheckCommandLineOrLoadItFromRegistry(char * * ppszText) {
     '\x00',
     '\x00'
 }; D2_STATIC_GUARD(REGISTRY_CmdLine, "Game::Main::D2INIT_CheckCommandLineOrLoadItFromRegistry::REGISTRY_CmdLine");
-
-    int32_t bUseCmdLine;
-    char szCmdLineBuf[2048];
-    char* pszOrigCmdLine = *ppszText;
-    bUseCmdLine = 0;
-    if (pszOrigCmdLine && strlen(pszOrigCmdLine)) {
-      sprintf(szCmdLineBuf, "%s -skiptobnet", pszOrigCmdLine);
-      Storm::Source::SReg::SRegSaveString("Diablo II", "CmdLine", 0, szCmdLineBuf);
-    } else {
-      Storm::Source::SReg::SRegLoadValue("Diablo II", "UseCmdLine", 0, &bUseCmdLine);
-      if (bUseCmdLine) {
-        Storm::Source::SReg::SRegLoadString("Diablo II", "CmdLine", 0, REGISTRY_CmdLine, 0x400);
-        *ppszText = REGISTRY_CmdLine;
-      } else {
-        memcpy(szCmdLineBuf, "-skiptobnet", sizeof("-skiptobnet"));
-        Storm::Source::SReg::SRegSaveString("Diablo II", "CmdLine", 0, szCmdLineBuf);
-      }
-    }
-
-    bUseCmdLine = 0;
-    Storm::Source::SReg::SRegSaveValue("Diablo II", "UseCmdLine", 0, bUseCmdLine);
-    if (gnServiceRunning) {
-      Storm::Source::SReg::SRegLoadString("Diablo II", "SvcCmdLine", 0, REGISTRY_CmdLine, 0x400);
-      *ppszText = REGISTRY_CmdLine;
-    }
+    return;
 }
 
 // Windows-only, not in the 1.14d Mac binary (it has no registry, ini file, security descriptor or service control manager).
