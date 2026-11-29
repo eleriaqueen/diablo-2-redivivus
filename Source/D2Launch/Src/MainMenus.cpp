@@ -61,6 +61,11 @@ typedef BOOL (__stdcall *OnPress)(D2ControlMsg * pControlMsg);
 typedef BOOL (*fpRequiredUserAction)();
 #endif
 
+BOOL __stdcall MAINMENU_DisableControlAlways(D2ControlMsg * pMsg) {
+  D2Win::Src::D2WinMain::D2WINMAIN_SetControlVisible(pMsg->pControl, 0);
+  return 0;
+}
+
 static char dwIntroFrameRate_24_36[8] = { "640x146" }; D2_STATIC_GUARD(dwIntroFrameRate_24_36, "dwIntroFrameRate_24_36");
 char gpCutscenesBlackBarTexture[8] = { "640x292" }; D2_GLOBAL_GUARD(gpCutscenesBlackBarTexture, "gpCutscenesBlackBarTexture");
 static char dwIntroFrameRate_29_32[8] = { "640x292" }; D2_STATIC_GUARD(dwIntroFrameRate_29_32, "dwIntroFrameRate_29_32");
@@ -500,22 +505,22 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .aParams = */ { 0x108, 0x10a, 0x110, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13f3,
-        /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank02,
-        /* .fpOnPressCallback = */ &D2Launch::MainMenus::MAINMENU_OnPressSelectBattleNet,
+        /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
+        /* .fpOnPressCallback = */ nullptr,
         /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
-        /* .nFlagsOrType = */ 0x0
+        /* .pTypeArg2 = */ (void*)&MAINMENU_DisableControlAlways,
+        /* .nFlagsOrType = */ 0x20
     },
     {
         /* .neD2FormType = */ FORM_Button,
         /* .aParams = */ { 0x108, 0x123, 0x110, 0x19 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
-        /* .pDC6 = */ &DC6_FrontEnd_NarrowButtonBlank,
-        /* .fpOnPressCallback = */ &D2Launch::MainMenus::MAINMENU_OnPressShowGatewaySelect,
+        /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
+        /* .fpOnPressCallback = */ nullptr,
         /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
-        /* .nFlagsOrType = */ 0x0
+        /* .pTypeArg2 = */ (void*)&MAINMENU_DisableControlAlways,
+        /* .nFlagsOrType = */ 0x20
     },
     {
         /* .neD2FormType = */ FORM_Button,
@@ -577,22 +582,22 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .aParams = */ { 0x108, 0x16e, 0x110, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13f3,
-        /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank02,
-        /* .fpOnPressCallback = */ &D2Launch::MainMenus::MAINMENU_OnPressSelectBattleNet,
+        /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
+        /* .fpOnPressCallback = */ nullptr,
         /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
-        /* .nFlagsOrType = */ 0x0
+        /* .pTypeArg2 = */ (void*)&MAINMENU_DisableControlAlways,
+        /* .nFlagsOrType = */ 0x20
     },
     {
         /* .neD2FormType = */ FORM_Button,
         /* .aParams = */ { 0x108, 0x187, 0x110, 0x19 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x0,
-        /* .pDC6 = */ &DC6_FrontEnd_NarrowButtonBlank,
-        /* .fpOnPressCallback = */ &D2Launch::MainMenus::MAINMENU_OnPressShowGatewaySelect,
+        /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
+        /* .fpOnPressCallback = */ nullptr,
         /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
-        /* .nFlagsOrType = */ 0x0
+        /* .pTypeArg2 = */ (void*)&MAINMENU_DisableControlAlways,
+        /* .nFlagsOrType = */ 0x20
     },
     {
         /* .neD2FormType = */ FORM_Button,
@@ -3195,11 +3200,11 @@ static FORMS_PredefinedFormStrc gaPredefinedForms[333] = {
         /* .aParams = */ { 0x108, 0x136, 0x110, 0x23 },
         /* .nExtraParam = */ 0x0,
         /* .nLabelAsLocaleStringId = */ 0x13fb,
-        /* .pDC6 = */ &DC6_FrontEnd_WideButtonBlank,
-        /* .fpOnPressCallback = */ &D2Launch::MainMenus::MAINMENU_OnPressSelectOpenBattleNet,
+        /* .pDC6 = */ &DC6_FrontEnd_3WideButtonBlank,
+        /* .fpOnPressCallback = */ nullptr,
         /* .pTypeArg1 = */ nullptr,
-        /* .pTypeArg2 = */ nullptr,
-        /* .nFlagsOrType = */ 0x0
+        /* .pTypeArg2 = */ (void*)&MAINMENU_DisableControlAlways,
+        /* .nFlagsOrType = */ 0x20
     },
     {
         /* .neD2FormType = */ FORM_Button,
