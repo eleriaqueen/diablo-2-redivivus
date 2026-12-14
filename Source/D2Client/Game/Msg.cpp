@@ -291,7 +291,7 @@ void __fastcall LoadingAnimateProgressBar(int32_t nCurrentChunk, int32_t nTotalC
       }
 
       UI::Draw::LoadGame(0);
-      /* DWORD dwMilliseconds for Sleep */ Sleep(0xfa);
+      /* DWORD dwMilliseconds for Sleep */ Sleep(40);
     }
 }
 
