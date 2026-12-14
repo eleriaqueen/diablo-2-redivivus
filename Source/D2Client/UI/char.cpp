@@ -449,8 +449,8 @@ static void __fastcall DrawStatWindowIii(int32_t nX, int32_t nY, int32_t nValue)
     int nWeaponClass;
     if (nValue < 5) {
       nValue = 5;
-    } else if (nValue > 0x5f) {
-      nValue = 0x5f;
+    } else if (nValue > 100) {
+      nValue = 100;
     }
 
     for (iClearIdx = 0; iClearIdx < (int)_countof(wszMessage); iClearIdx++) {
@@ -556,8 +556,8 @@ int32_t __stdcall GetStatValueForDisplay(int32_t nUnit) {
     if (nChance < 5) {
       return 5;
     }
-    if (nChance > 95) {
-      return 95;
+    if (nChance > 100) {
+      return 100;
     }
     return nChance;
 }
@@ -820,8 +820,8 @@ static void __stdcall sDrawStatWindowII(int32_t bUpperEnabled, int32_t bLowerEna
     }
     if (nValue < 5) {
       nValue = 5;
-    } else if (nValue > 0x5f) {
-      nValue = 0x5f;
+    } else if (nValue > 100) {
+      nValue = 100;
     }
 
     Engine::Gfx::DrawSolidRectExBySize(gaStatWindowRowLayout[nBtnIndex * 6] + Inv::gnPanelOffsetX, gaStatWindowRowLayout[nBtnIndex * 6 + 1] + Inv::gnPanelOffsetY - 0x1e0 + Inv::ScreenSizeY, 0x9b, 0x1e, (uint32_t)gbUIStatWindowDrawFlag, DRAW_LESSTRANSPARENT);
